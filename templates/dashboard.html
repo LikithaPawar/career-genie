@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerGenie Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>CareerGenie</h2>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+
+    <section class="dashboard-content">
+        <h1>Welcome, {{ name }}!</h1>
+        <p>Let's discover the career path that's right for you.</p>
+
+        <div class="auth-card">
+            <h2>Build Your Career Profile</h2>
+
+            <form action="{{ url_for('recommend') }}" method="POST">
+
+                <label>Degree / Branch</label>
+                <input type="text" name="degree" placeholder="e.g. AIML, CSE, ECE" required>
+
+                <label>Skills you know</label>
+                <input type="text" name="skills" placeholder="e.g. Python, C++, HTML" required>
+
+                <label>Areas of interest</label>
+                <select name="interest" required>
+                    <option value="">Select your interest</option>
+                    <option value="Artificial Intelligence">Artificial Intelligence</option>
+                    <option value="Data Science">Data Science</option>
+                    <option value="Web Development">Web Development</option>
+                    <option value="Cybersecurity">Cybersecurity</option>
+                    <option value="Software Development">Software Development</option>
+                </select>
+
+                <label>Career goal</label>
+                <select name="goal" required>
+                    <option value="">Select your goal</option>
+                    <option value="Get a job">Get a job</option>
+                    <option value="Higher Studies">Higher Studies</option>
+                    <option value="Research">Research</option>
+                    <option value="Start a business">Start a business</option>
+                </select>
+
+                <button type="submit">Generate Career Recommendations</button>
+
+            </form>
+        </div>
+    </section>
+
+</body>
+</html>

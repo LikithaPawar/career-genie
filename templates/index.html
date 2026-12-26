@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerGenie | Discover Your Future</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">Career<span>Genie</span></div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#careers">Explore Careers</a>
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+        </div>
+        <a href="{{ url_for('register') }}">Get Started</a>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="tagline">✦ YOUR FUTURE, POWERED BY AI</p>
+            <h1>Discover Your Path.<br>
+                <span>Build Your Future.</span>
+            </h1>
+            <p class="hero-text">
+                Confused about your career? CareerGenie helps you discover
+                the right career, identify skill gaps and create a personalized
+                learning roadmap with AI-powered guidance.
+            </p>
+            <a href="#get-started" class="primary-btn">Explore Your Career →</a>
+            <a href="#features" class="secondary-btn">Learn More</a>
+        </div>
+
+        <div class="hero-card">
+            <div class="sparkle">✦</div>
+            <p class="card-small">YOUR CAREER JOURNEY</p>
+            <h2>Unlock Your Potential</h2>
+            <div class="career-item">
+                <span>🤖</span>
+                <div><strong>AI Engineer</strong><small>Artificial Intelligence</small></div>
+            </div>
+            <div class="career-item">
+                <span>📊</span>
+                <div><strong>Data Scientist</strong><small>Data & Analytics</small></div>
+            </div>
+            <div class="career-item">
+                <span>💻</span>
+                <div><strong>Software Developer</strong><small>Technology</small></div>
+            </div>
+            <p class="card-footer">Your possibilities are limitless ✨</p>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <p class="section-tag">WHAT WE OFFER</p>
+        <h2>Your Career Journey, Simplified</h2>
+        <p class="section-description">
+            Everything you need to make smarter career decisions in one place.
+        </p>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Career Recommendations</h3>
+                <p>Discover career paths that align with your interests, skills and goals.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📈</div>
+                <h3>Skill Gap Analysis</h3>
+                <p>Identify the skills you already have and the skills you need to develop.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🗺️</div>
+                <h3>Personalized Roadmap</h3>
+                <p>Get a structured learning path to move closer to your dream career.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3>AI Career Assistant</h3>
+                <p>Get guidance and answers to your career-related questions.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="career-section" id="careers">
+        <p class="section-tag">EXPLORE POSSIBILITIES</p>
+        <h2>Find a Career That Inspires You</h2>
+
+        <div class="career-grid">
+            <div class="career-box">🤖 <h3>Artificial Intelligence</h3></div>
+            <div class="career-box">📊 <h3>Data Science</h3></div>
+            <div class="career-box">💻 <h3>Software Development</h3></div>
+            <div class="career-box">🔐 <h3>Cybersecurity</h3></div>
+        </div>
+    </section>
+
+    <section class="cta" id="get-started">
+        <h2>Your Dream Career Starts Here.</h2>
+        <p>Take the first step towards a smarter and brighter future.</p>
+        <a href="#home" class="primary-btn">Start Your Journey →</a>
+    </section>
+
+    <footer>
+        <div class="logo">Career<span>Genie</span></div>
+        <p>Empowering students to discover their potential.</p>
+        <small>© 2026 CareerGenie. All rights reserved.</small>
+    </footer>
+
+</body>
+</html>
