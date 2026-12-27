@@ -413,3 +413,41 @@ footer small {
     color: #7a8294;
     margin-bottom: 35px;
 }
+.ai-insight {
+    background: linear-gradient(135deg, #eef2ff, #f5eaff);
+    padding: 25px;
+    margin: 30px 0;
+    border-radius: 15px;
+    border-left: 5px solid #7555d9;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.ai-insight h2 {
+    color: #5536a8;
+    margin-bottom: 15px;
+}
+
+.ai-insight p {
+    color: #333;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+.ai-report {
+    line-height: 1.8;
+    color: #333;
+}
+
+.ai-report h1,
+.ai-report h2,
+.ai-report h3 {
+    color: #5536a8;
+    margin-top: 20px;
+}
+
+.ai-report ul {
+    padding-left: 25px;
+}
+
+.ai-report li {
+    margin-bottom: 8px;
+}

@@ -226,3 +226,5 @@ __marimo__/
 
 # Environment variables and secrets
 .env
+career_genie.db
+.vscode/

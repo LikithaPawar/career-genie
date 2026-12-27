@@ -3,7 +3,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Career Recommendations</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Recommendations | CareerGenie</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
@@ -14,7 +15,9 @@
     </nav>
 
     <section class="dashboard-content">
+
         <h1>Your Career Recommendations, {{ name }}!</h1>
+        <p>Here are the career paths that match your profile.</p>
 
         <div class="auth-card">
             <h2>Your Profile</h2>
@@ -23,25 +26,70 @@
             <p><strong>Career Goal:</strong> {{ goal }}</p>
         </div>
 
-        <div class="auth-card">
-            <h2>Recommended Career Paths</h2>
-            {% for career in careers %}
-                <p>🚀 {{ career }}</p>
-            {% endfor %}
-        </div>
+        <h2>Recommended Career Paths</h2>
 
-        <div class="auth-card">
-            <h2>Skills You Should Learn</h2>
-            {% if missing_skills %}
-                {% for skill in missing_skills %}
-                    <p>📚 {{ skill }}</p>
-                {% endfor %}
-            {% else %}
-                <p>You already have all the listed skills!</p>
-            {% endif %}
-        </div>
+        {% if matches %}
+            {% for match in matches %}
+                <div class="auth-card">
+
+                    <h2>{{ loop.index }}. {{ match.title }}</h2>
+
+                    <p><strong>Category:</strong> {{ match.category }}</p>
+
+                    <h3>Match Score: {{ match.score }}%</h3>
+
+                    <p>{{ match.description }}</p>
+
+                    <hr>
+
+                    <h3>Skills You Already Have</h3>
+
+                    {% if match.matched %}
+                        {% for skill in match.matched %}
+                            <p>✅ {{ skill }}</p>
+                        {% endfor %}
+                    {% else %}
+                        <p>No matching skills identified yet.</p>
+                    {% endif %}
+
+                    <h3>Skills You Should Learn</h3>
+
+                    {% if match.missing %}
+                        {% for skill in match.missing %}
+                            <p>📚 {{ skill }}</p>
+                        {% endfor %}
+                    {% else %}
+                        <p>You have all the listed required skills!</p>
+                    {% endif %}
+
+                    <hr>
+
+                    <h3>Your Learning Roadmap</h3>
+
+                    {% for step in match.roadmap %}
+                        <p>➡️ {{ loop.index }}. {{ step }}</p>
+                    {% endfor %}
+
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="auth-card">
+                <h2>No recommendations available</h2>
+                <p>Please update your profile and try again.</p>
+            </div>
+        {% endif %}
+
+        <!-- Gemini AI Career Insight -->
+<div class="ai-insight">
+    <h2> Gemini AI Career Insight</h2>
+
+   <div class="ai-report">
+    {{ ai_insight }}
+</div>
+</div>
 
         <a href="{{ url_for('dashboard') }}">Update My Profile</a>
+
     </section>
 
 </body>
